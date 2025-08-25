@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание фотореалистичных изображений при помощи ИИ</title>
+
+    <style>
+        /* CSS-переменные для пастельной палитры */
+        /* Настройка цветов по новому */
+        :root {
+            --primary-color: #A3C4BC;    /* пастельный бирюзовый */
+            --secondary-color: #FFB5A7;  /* пастельный коралловый */
+            --background-color: #FBF7F4; /* нежно-кремовый фон */
+            --text-color: #2D3748;       /* УЛУЧШЕННЫЙ: тёмно-серый текст с высоким контрастом */
+            --card-bg-color: #FFFFFF;    /* чистый белый для карточек */
+            --card-text-color: #2D3748;  /* УЛУЧШЕННЫЙ: текст на карточках */
+        }
+
+        /* Плавная прокрутка при клике на якоря */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(163,196,188,0.15), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255,181,167,0.15), transparent 60%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-color);
+        }
+
+        /* --- Навигационное меню --- */
+        .top-menu {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--card-bg-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 5px 0;
+        }
+
+        .top-menu ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .top-menu a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-size: 0.9em;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .top-menu a:hover {
+            background-color: var(--background-color);
+            color: var(--secondary-color);
+        }
+
+        .top-menu svg {
+            width: 28px;
+            height: 28px;
+            margin-bottom: 5px;
+            fill: currentColor;
+        }
+        
+        /* --- Основной контейнер --- */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* --- Секции --- */
+        section {
+            background-color: var(--card-bg-color);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            scroll-margin-top: 80px; 
+            color: var(--card-text-color);
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h1 {
+            text-align: center;
+            border-bottom: none;
+            font-size: 2.5em;
+        }
+
+        /* --- Раздел "Примеры работ" --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background-color: #eee;
+            border-radius: 5px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* --- Раздел "Услуги" и призыв к действию --- */
+        .cta-slogan {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        .cta-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto 0;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* --- Футер --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        /* --- Адаптивность для мобильных устройств --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .container {
+                padding: 10px;
+            }
+            .top-menu a {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+            .top-menu svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="top-menu">
+            <ul>
+                <li>
+                    <a href="#history">
+                        <svg viewBox="0 0 24 24"><path d="M18,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V4A2,2 0 0,0 18,2M18,20H6V4H7V12L9.5,9.5L12,12V4H18V20Z"></path></svg>
+                        <span>История</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#modernity">
+                        <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,16.5V15.5H13V16.5H11M11,14.5V13.5H13V14.5H11M11,12.5V11.5H13V12.5H11M11,10.5V9.5H13V10.5H11M11,8.5V7.5H13V8.5H11M15,20.57C15,20.57 14,21 12,21C10,21 9,20.57 9,20.57V19.5H15V20.57M16,18.5H8V17.5H16V18.5M18,16.5H6V15.5H18V16.5M19,14.5H5V13.5H19V14.5M20,12.5H4V11.5H20V12.5M20,10.5H4V9.5H20V10.5M19,8.5H5V7.5H19V8.5M18,6.5H6V5.5H18V6.5M16,4.5H8V3.43C8,3.43 9,3 12,3C15,3 16,3.43 16,3.43V4.5Z"></path></svg>
+                        <span>Современность</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#portfolio">
+                        <svg viewBox="0 0 24 24"><path d="M21,19V5C21,3.89 20.1,3 19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19M8.5,13.5L11,16.5L14.5,12L19,18H5L8.5,13.5Z"></path></svg>
+                        <span>Мои работы</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#services">
+                        <svg viewBox="0 0 24 24"><path d="M20.2,4.8C20.4,4.5 20.2,4 19.8,4H19.2C19,4 18.8,4.1 18.7,4.3L16.9,8.4L13.8,3.3C13.7,3.1 13.5,3 13.2,3H4.5C4.2,3 4,3.2 4,3.5V4.5C4,4.8 4.2,5 4.5,5H12.6L15.7,10.1L14,14.2C13.9,14.4 13.9,14.7 14.1,14.9L15.3,16.7L12.5,17.2C12.2,17.2 12,17.5 12,17.8V18.8C12,19.1 12.2,19.3 12.5,19.3L18.3,18.3C18.5,18.3 18.8,18.1 18.8,17.8L19.7,15.4L20.8,11.7C20.9,11.4 20.8,11.1 20.6,11L18.3,9.6L20.2,4.8M3,21.5C3,22.3 3.7,23 4.5,23H5.5C6.3,23 7,22.3 7,21.5V19.5C7,18.7 6.3,18 5.5,18H4.5C3.7,18 3,18.7 3,19.5V21.5M9,21.5C9,22.3 9.7,23 10.5,23H11.5C12.3,23 13,22.3 13,21.5V20.5C13,19.7 12.3,19 11.5,19H10.5C9.7,19 9,19.7 9,20.5V21.5Z"></path></svg>
+                        <span>Мои Услуги</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Создание фотореалистичных изображений при помощи искусственного интеллекта</h1>
+
+        <section id="history">
+            <h2>Краткая история: Фото- и Гиперреализм в живописи</h2>
+            <p>В конце 1960-х годов, как реакция на доминирование абстракционизма, зародился <strong>фотореализм</strong>. Художники этого направления стремились вернуть в искусство объективную реальность, используя фотографию как первоисточник. Их целью было бесстрастное копирование снимка на холст с максимальной точностью, часто с помощью аэрографа, чтобы скрыть следы мазков и создать иллюзию фотографии.</p>
+            <p>В 1970-х из него вырос <strong>гиперреализм</strong>, который пошел еще дальше. Гиперреалисты не просто копировали реальность, а создавали ее "улучшенную" версию — более четкую, детализированную и насыщенную, чем на фото. Их работы, будь то живопись или скульптура, поражают воображение, создавая иллюзию "сверх-реальности" и часто неся в себе скрытый эмоциональный или социальный подтекст.</p>
+        </section>
+
+        <section id="modernity">
+            <h2>Современность: Искусственный интеллект как новый художник</h2>
+            <p>Сегодня стремление к созданию идеальных реалистичных изображений вышло на новый технологический уровень. На смену кисти и аэрографу пришли <strong>генеративные нейронные сети</strong> (ИИ), такие как Midjourney, DALL-E и Stable Diffusion. Эти мощные инструменты способны создавать фотореалистичные изображения по одному лишь текстовому описанию (промпту).</p>
+            <p>Искусственный интеллект анализирует миллионы существующих фотографий и картин, чтобы понять, как устроен мир, и на основе этих знаний генерирует абсолютно новые, уникальные изображения. Он мастерски имитирует оптику фотокамеры, игру света и тени, текстуры материалов, создавая работы, которые зачастую невозможно отличить от настоящих фотографий. Это открывает безграничные возможности для творчества, дизайна и визуализации идей, продолжая дело, начатое фотореалистами полвека назад.</p>
+        </section>
+
+        <section id="portfolio">
+            <h2>Примеры моих работ</h2>
+            <p>Этот раздел постоянно пополняется новыми изображениями, созданными при помощи искусственного интеллекта. Каждая работа — это результат тщательного подбора промптов и творческого поиска.</p>
+            <div class="gallery">
+                <div class="gallery-item">Здесь будет ваша работа #1</div>
+                <div class="gallery-item">Здесь будет ваша работа #2</div>
+                <div class="gallery-item">Здесь будет ваша работа #3</div>
+                <div class="gallery-item">Здесь будет ваша работа #4</div>
+                <div class="gallery-item">Здесь будет ваша работа #5</div>
+                <div class="gallery-item">Здесь будет ваша работа #6</div>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>Мои Услуги: Ваша идея — моё исполнение</h2>
+            <p>Я предлагаю услуги по созданию уникальных фотореалистичных изображений на заказ для любых целей: контент для социальных сетей, иллюстрации для сайтов и блогов, концепт-арты, постеры или просто воплощение вашей фантазии в реальность.</p>
+            
+            <p class="cta-slogan">Превратим вашу идею в реальность, неотличимую от фотографии!</p>
+
+            <a href="mailto:your-email@example.com" class="cta-button">Связаться со мной</a>
+            
+            <p style="text-align: center; margin-top: 20px; font-style: italic;">Раздел с описанием конкретных пакетов услуг и цен будет пополняться.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025. Все права защищены. Создание изображений с помощью ИИ.</p>
+    </footer>
+
+</body>
+</html>
